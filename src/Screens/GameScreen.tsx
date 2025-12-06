@@ -22,6 +22,7 @@ const GameScreen: React.FC = () => {
     const [grid, setGrid] = useState(initialGrid);
     const [selectedCell, setSelectedCell] = useState<{ row: number; col: number } | null>(null);
     const [lastNumber, setLastNumber] = useState<number | null>(null);
+    const highlightNumber =  selectedCell ? grid[selectedCell.row][selectedCell.col] : null;
 
     const handleCellPress = ({ row, col, value, isGiven }: {
         row: number;
@@ -55,6 +56,7 @@ const GameScreen: React.FC = () => {
                 grid={grid}
                 given={initialGiven}
                 selected={selectedCell}
+                highlightNumber={highlightNumber}
                 onCellPress={handleCellPress}
             />
             <EraseButton
