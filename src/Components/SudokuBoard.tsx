@@ -10,10 +10,11 @@ type SudokuBoardProps = {
     grid: (number | null)[][];
     given: boolean[][];
     selected: { row: number; col: number } | null;
+    highlightNumber: number | null;
     onCellPress: (args: { row: number; col: number; value: number | null; isGiven: boolean }) => void;
 };
 
-const SudokuBoard: React.FC<SudokuBoardProps> = ({ grid, given, selected, onCellPress }) => {
+const SudokuBoard: React.FC<SudokuBoardProps> = ({ grid, given, selected, highlightNumber, onCellPress }) => {
     return (
         <View style={styles.boardContainer}>
             <View style={styles.board}>
@@ -28,6 +29,7 @@ const SudokuBoard: React.FC<SudokuBoardProps> = ({ grid, given, selected, onCell
                             const isSelected = selected && selected.row === y && selected.col === x;
                             const isSameRow = !!(selected && selected.row === y);
                             const isSameCol = !!(selected && selected.col === x);
+                            const isSameValue = highlightNumber !== null && value === highlightNumber;
 
                             return (
                                 <Cell
@@ -39,6 +41,7 @@ const SudokuBoard: React.FC<SudokuBoardProps> = ({ grid, given, selected, onCell
                                     isSelected={!!isSelected}
                                     isSameRow={isSameRow}
                                     isSameCol={isSameCol}
+                                    isSameValue={isSameValue}
                                     onPress={onCellPress}
                                 />
                             );

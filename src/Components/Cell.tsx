@@ -10,12 +10,13 @@ type CellProps = {
     isSelected?: boolean;
     isSameRow?: boolean;
     isSameCol?: boolean;
+    isSameValue?: boolean;
     onPress?: (args: { row: number; col: number; value: number | null; isGiven: boolean }) => void;
 };
 
 const Cell: React.FC<CellProps> = ({
                    row, col, value, isGiven = false, isSelected = false,
-                   isSameRow = false, isSameCol = false, onPress }) => {
+                   isSameRow = false, isSameCol = false, isSameValue = false, onPress }) => {
     
     const handlePress = () => {
         if (!isGiven) {
@@ -33,10 +34,16 @@ const Cell: React.FC<CellProps> = ({
                 styles.cell,
                 displayValue !== '' && styles.filledCell,
                 (isSameRow || isSameCol) && styles.lineHighlight,
+                isSameValue && !isSelected && styles.sameValueCell,
                 isSelected && styles.selectedCell,
             ]}
         >
-            <Text style={[styles.text, isGiven && styles.givenText]}>
+            <Text
+                style={[
+                    styles.text,
+                    isGiven && styles.givenText,
+                ]}
+            >
                 {displayValue}
             </Text>
         </Pressable>
@@ -66,8 +73,11 @@ const styles = StyleSheet.create({
     lineHighlight: {
         backgroundColor: '#eaf3ea',
     },
+    sameValueCell: {
+        backgroundColor: '#c4e3c3', // background color for cells with the same digit
+    },
     selectedCell: {
-        backgroundColor: '#c4e3c3',
+        backgroundColor: '#8cdf8a', // #c4e3c3
     },
     pressedCell: {
         backgroundColor: '#c2e2c1',
